@@ -1,15 +1,12 @@
 class Solution:
     def majorityElement(self, nums: list[int]) -> int:
-        res = nums[0]
-        count = 1
-        for i in range(1, len(nums)):
-            if nums[i] == res:
-                count += 1
-            else:
-                count -= 1
-            
+        candidate = None
+        count = 0
+
+        for num in nums:
             if count == 0:
-                res = nums[i]
-                count += 1
+                candidate = num
+            
+            count += 1 if num == candidate else -1
         
-        return res
+        return candidate

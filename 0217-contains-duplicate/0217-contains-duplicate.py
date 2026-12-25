@@ -1,8 +1,10 @@
 class Solution:
-    def containsDuplicate(self, nums: List[int]) -> bool:
-        hash_set = set()
-        for n in nums:
-            if n in hash_set:
+    def containsDuplicate(self, nums: list[int]) -> bool:
+        seen = set()
+
+        for num in nums:
+            if num in seen:
                 return True
-            hash_set.add(n)
+            seen.add(num)
+
         return False

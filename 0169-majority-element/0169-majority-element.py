@@ -1,13 +1,15 @@
 class Solution:
-    def majorityElement(self, nums: List[int]) -> int:
-        curr = nums[0]
-        cnt = 1
-        for i in range(1,len(nums)):
-            if nums[i] != curr:
-                cnt -= 1
-                if cnt == 0:
-                    curr = nums[i]
-                    cnt = 1
+    def majorityElement(self, nums: list[int]) -> int:
+        res = nums[0]
+        count = 1
+        for i in range(1, len(nums)):
+            if nums[i] == res:
+                count += 1
             else:
-                cnt += 1 
-        return curr
+                count -= 1
+            
+            if count == 0:
+                res = nums[i]
+                count += 1
+        
+        return res

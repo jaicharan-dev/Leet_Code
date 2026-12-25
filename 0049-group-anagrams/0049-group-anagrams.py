@@ -1,10 +1,12 @@
 class Solution:
     def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
-        hash_map = defaultdict(list)
-        for s in strs:
-            freq_map = [0] * 26
-            for char in s:
-                freq_map[ord(char) - ord('a')] += 1
-            hash_map[tuple(freq_map)].append(s)
         
-        return list(hash_map.values())
+        freq_map = defaultdict(list)
+        for word in strs:
+            list1 = [0]*26
+            for char in word:
+                list1[ord(char) - ord("a")] += 1
+            freq_map[tuple(list1)].append(word)
+        
+        return list(freq_map.values())
+
